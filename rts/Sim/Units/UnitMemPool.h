@@ -20,7 +20,7 @@ union LargestDerivedFromCUnit {
 	CExtractorBuilding extractorBuilding;
 };
 
-#if (defined(__x86_64) || defined(__x86_64__) || defined(_M_X64))
+#if (defined(__x86_64) || defined(__x86_64__) || defined(_M_X64)) && !defined(_WIN64)
 typedef StaticMemPoolT<MAX_UNITS, LargestDerivedFromCUnit> UnitMemPool;
 #else
 typedef FixedDynMemPoolT<MAX_UNITS / 1000, MAX_UNITS / 32, LargestDerivedFromCUnit> UnitMemPool;
@@ -29,4 +29,3 @@ typedef FixedDynMemPoolT<MAX_UNITS / 1000, MAX_UNITS / 32, LargestDerivedFromCUn
 extern UnitMemPool unitMemPool;
 
 #endif
-

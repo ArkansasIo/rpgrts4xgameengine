@@ -8,11 +8,7 @@
 #include <vector>
 
 #include <version>
-#ifdef __cpp_lib_flat_set
-	#define VUS [[deprecated("VectorUniqueSorted/VectorSorted can be replaced with std::flat_set/flat_multiset")]]
-#else
-	#define VUS
-#endif
+#define VUS
 
 namespace spring {
 	template<typename ForwardIt, typename T, typename Compare = std::less <>>
@@ -195,4 +191,3 @@ namespace spring {
 #undef VUS
 
 #endif
-

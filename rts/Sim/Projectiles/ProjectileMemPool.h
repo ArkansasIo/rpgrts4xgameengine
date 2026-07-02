@@ -12,7 +12,7 @@
 static constexpr size_t PMP_ALIGN = 16; // smallest that fits the needs of all the various projectile types
 static constexpr size_t PMP_S = AlignUp(sizeof(CStarburstProjectile), PMP_ALIGN); //biggest in size
 
-#if (defined(__x86_64) || defined(__x86_64__) || defined(_M_X64))
+#if (defined(__x86_64) || defined(__x86_64__) || defined(_M_X64)) && !defined(_WIN64)
 typedef StaticMemPool<MAX_PROJECTILES, PMP_S, PMP_ALIGN> ProjMemPool;
 #else
 typedef FixedDynMemPool<PMP_S, MAX_PROJECTILES / 2000, MAX_PROJECTILES / 64, PMP_ALIGN> ProjMemPool;
@@ -21,4 +21,3 @@ typedef FixedDynMemPool<PMP_S, MAX_PROJECTILES / 2000, MAX_PROJECTILES / 64, PMP
 extern ProjMemPool projMemPool;
 
 #endif
-

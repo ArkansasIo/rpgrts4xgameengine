@@ -729,7 +729,7 @@ void QTPFS::PathManager::UpdateNodeLayer(unsigned int layerNum, const SRectangle
 	// 		}}}
 
 	updateThreadData[currentThread].InitUpdate(r, *containingNode, *md, currentThread);
-	const bool needTesselation = [=]() {
+	const bool needTesselation = [=, this]() {
 		if (isIncrementalUpdate)
 			return this->nodeLayers[layerNum].IncrementalUpdate(this->updateThreadData[currentThread]);
 		else
